@@ -3,7 +3,7 @@ import datetime as dt, html, re, json
 
 import os
 W = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '')
-GECONTROLEERD = '16 november 2026'
+GECONTROLEERD = '23 november 2026'
 MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
 MK = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
 
@@ -178,6 +178,7 @@ DAGEN = [
  ('2027-09-21', '', D, 'ziekte', 'Wereld Alzheimer Dag', 'Aandacht voor dementie en voor de mensen die ervoor zorgen.', 'https://www.alzheimer-nederland.nl/'),
  ('2027-09-25', '', D, 'zorg', 'Wereld Apothekersdag', 'Waardering voor apothekers en hun bijdrage aan goed medicijngebruik.', 'https://www.fip.org/world-pharmacists-day'),
  ('2027-09-29', '', D, 'ziekte', 'Wereld Hart Dag', 'Aandacht voor een gezond hart en het voorkomen van hart- en vaatziekten.', 'https://world-heart-federation.org/world-heart-day/'),
+ ('2027-09-30', '2027-10-06', 'week', 'mentaal', 'Week tegen Eenzaamheid', 'Week waarin gemeenten, organisaties en inwoners samen aandacht vragen voor eenzaamheid en wat je eraan kunt doen.', 'https://www.eentegeneenzaamheid.nl/gemeenten-en-organisaties/week-tegen-eenzaamheid'),
  ('2027-10-01', '2027-10-28', 'periode', 'leefstijl', 'Stoptober', 'Landelijke actie waarbij rokers samen 28 dagen stoppen met roken.', 'https://stoptober.nl/doe-mee/'),
  ('2027-10-01', '2027-10-31', 'maand', 'ziekte', 'Borstkankermaand', 'Maand waarin Pink Ribbon aandacht vraagt voor borstkanker.', 'https://www.kwf.nl/nieuws/pink-ribbon-helpt-nederland-woorden-vinden-bij-borstkanker'),
  ('2027-10-01', '', D, 'leefstijl', 'Internationale Dag van de Ouderen', 'Aandacht voor de bijdrage en het welzijn van ouderen.', 'https://www.un.org/en/observances/older-persons-day'),
@@ -216,7 +217,6 @@ DAGEN_VOLGT = [
  ('Week van de Mentale Gezondheid', 'eerste week van juni', 'mentaal', 'https://missiementaal.com/de-week'),
  ('Week van de Psychiatrie', 'eind maart', 'mentaal', 'https://mindplatform.nl/project/week-van-de-psychiatrie'),
  ('Autismeweek', 'rond 2 april', 'mentaal', 'https://www.ruimtevoorautisme.nl/'),
- ('Week tegen Eenzaamheid', 'eind september', 'mentaal', 'https://www.eentegeneenzaamheid.nl/gemeenten-en-organisaties/week-tegen-eenzaamheid'),
  ('Week van de Overgang', 'april', 'leefstijl', 'https://overacademie.nl/overzicht/'),
  ('Nationale Week Zonder Vlees & Zuivel', 'maart', 'voeding', 'https://issuekalender.nl/issue/nationale-week-zonder-vlees-en-zuivel/'),
  ('Nationale Sportweek', 'tweede helft van september', 'bewegen', 'https://nocnsf.nl/nationale-sportweek/ontdek/wat-is-de-nationale-sportweek'),
