@@ -3,7 +3,7 @@ import datetime as dt, html, re, json
 
 import os
 W = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '')
-GECONTROLEERD = '23 november 2026'
+GECONTROLEERD = '30 november 2026'
 MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
 MK = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
 
@@ -64,6 +64,7 @@ EVENTS = [
  ('2027-04-13', '2027-04-15', 'werk', 'Zorg & HR', 'Utrecht, Jaarbeurs', 'Vakbeurs over personeel in de zorg: tekorten, werkdruk, werkplezier, vitaliteit en leiderschap.', 'HR en leidinggevenden in de zorg', 'https://www.zorg-en-hr.nl/'),
  ('2027-04-13', '2027-04-15', 'zorg', 'Zorg & ict', 'Utrecht, Jaarbeurs', 'Driedaagse vakbeurs over technologie en digitale zorg.', 'Zorgprofessionals, ICT en zorgbestuurders', 'https://www.zorg-en-ict.nl/'),
  ('2027-04-21', '2027-04-22', 'werk', 'WorkPlace Xperience', 'Utrecht, Jaarbeurs', 'Beurs over de gezonde en prettige werkomgeving.', 'Facilitair managers en HR', 'https://www.workplacexperience.nl/'),
+ ('2027-04-22', '2027-04-22', 'zorg', 'Congres Leidinggeven aan verandering in onzekere tijden', 'Woerden, Van der Valk', 'Congres van Skipr over koers houden, moeilijke keuzes maken en vertrouwen behouden als leider wanneer zekerheden wegvallen.', 'Bestuurders, directeuren en managers in de zorg', 'https://events.skipr.nl/event/congres-leidinggeven-aan-verandering-in-onzekere-tijden/'),
  ('2027-05-18', '2027-05-18', 'werk', 'Nationale Conferentie Vitaliteit 2027', 'Hilversum, NEV Campus', 'Kennisconferentie van het Nederlands Expertisecentrum Vitaliteit over preventie die werkt en het meten en borgen van vitaliteitsbeleid.', 'HR, directeuren, arboprofessionals en OR', 'https://conferentievitaliteit.nl/'),
  ('2027-05-20', '2027-05-20', 'werk', 'Wellbeing at Work Summit Europe', 'Amsterdam', 'Internationale top over welzijn op het werk, met leiderschap, verbinding en zingeving als thema. Engelstalig.', 'HR directeuren, leidinggevenden en wellbeing managers', 'https://wellbeingatwork.world/summit/wellbeing-at-work-europe-summit-2026-amsterdam/'),
  ('2027-05-27', '2027-05-28', 'werk', 'BG-dagen voor bedrijfsartsen', 'Locatie volgt', 'Jaarlijkse wetenschappelijke dagen van de NVAB over bedrijfsgeneeskunde en gezond werken.', 'Bedrijfsartsen en arboprofessionals', 'https://nvab-online.nl/bg-dagen/'),
