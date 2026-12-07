@@ -3,7 +3,7 @@ import datetime as dt, html, re, json
 
 import os
 W = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '')
-GECONTROLEERD = '30 november 2026'
+GECONTROLEERD = '7 december 2026'
 MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
 MK = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
 
@@ -57,12 +57,14 @@ EVENTS = [
  ('2027-03-12', '2027-03-12', 'leefstijl', 'Congres Leefstijlgeneeskunde in de spreekkamer', 'Utrecht', 'Congres over het toepassen van leefstijlgeneeskunde in de dagelijkse praktijk.', 'Huisartsen en zorgprofessionals in de eerste lijn', 'https://congressen.leefstijl.bsl.nl/'),
  ('2027-03-12', '2027-03-12', 'werk', 'Nationale Vitaliteitsdag', 'Zeist, Better Meetings', 'Congresdag over leiderschap en de vitale organisatie. Thema: Leiderschap in Balans.', 'HR, directeuren en managers', 'https://www.nationalevitaliteitsdag.nl/'),
  ('2027-03-18', '2027-03-18', 'zorg', 'Health Valley Event', 'Nijmegen, De Vasim', 'Congres en netwerkdag over innovatie in zorg en welzijn.', 'Zorgprofessionals, ondernemers en onderzoekers', 'https://www.healthvalley.nl/nl/events/health-valley-event-2027/'),
+ ('2027-03-19', '2027-03-19', 'zorg', 'Congres Executiekracht', 'Utrecht, Van der Valk', 'Congres van Skipr over strategie omzetten in resultaat met scherpe keuzes, gericht leiderschap en cultuurontwikkeling.', 'Bestuurders, directeuren en managers in de zorg', 'https://events.skipr.nl/event/congres-executiekracht/'),
  ('2027-03-23', '2027-03-23', 'leefstijl', 'Verbindingsdag Positieve Gezondheid', 'Cuijk, Inspyrium', 'Dag van het Institute for Positive Health om elkaar te ontmoeten en kennis te delen.', 'Professionals die met Positieve Gezondheid werken', 'https://www.iph.nl/evenementen/23-maart-2027-samen-op-pad-met-positieve-gezondheid-verbindingsdag-iph/'),
  ('2027-03-23', '2027-03-23', 'zorg', 'Congres MeToo in de Zorg', 'Veenendaal, De Basiliek', 'Congres over sociale veiligheid en het voorkomen van grensoverschrijdend gedrag in de zorg, met nadruk op cultuurverandering.', 'Bestuurders, leidinggevenden en beleidsmakers in de zorg', 'https://metooindezorgcongres.nl/'),
  ('2027-04-07', '2027-04-08', 'werk', 'NVvA Symposium', 'Locatie volgt', 'Tweedaags symposium over arbeidshygiëne en gezond werken.', 'Arbeidshygiënisten en arboprofessionals', 'https://arbeidshygiene.nl/symposium/'),
  ('2027-04-08', '2027-04-08', 'werk', 'Landelijke VGWM-Dag', 'Nieuwegein, NBC Congrescentrum', 'Dag over veiligheid, gezondheid, welzijn en milieu voor de medezeggenschap.', 'OR-leden en VGWM-commissies', 'https://ornetacademy.nl/events/landelijke-vgwm-dag'),
  ('2027-04-13', '2027-04-15', 'werk', 'Zorg & HR', 'Utrecht, Jaarbeurs', 'Vakbeurs over personeel in de zorg: tekorten, werkdruk, werkplezier, vitaliteit en leiderschap.', 'HR en leidinggevenden in de zorg', 'https://www.zorg-en-hr.nl/'),
  ('2027-04-13', '2027-04-15', 'zorg', 'Zorg & ict', 'Utrecht, Jaarbeurs', 'Driedaagse vakbeurs over technologie en digitale zorg.', 'Zorgprofessionals, ICT en zorgbestuurders', 'https://www.zorg-en-ict.nl/'),
+ ('2027-04-16', '2027-04-16', 'leefstijl', 'Congres Slaapstoornissen', 'Woerden, Van der Valk', 'Congres over slaap en herstel, met aandacht voor slaapmedicatie, wearables, licht en het verband tussen slaap en psychische klachten.', 'Huisartsen, bedrijfsartsen, psychologen en andere zorgprofessionals', 'https://congressen.huisarts.bsl.nl/event/slaapstoornissen-congres/'),
  ('2027-04-21', '2027-04-22', 'werk', 'WorkPlace Xperience', 'Utrecht, Jaarbeurs', 'Beurs over de gezonde en prettige werkomgeving.', 'Facilitair managers en HR', 'https://www.workplacexperience.nl/'),
  ('2027-04-22', '2027-04-22', 'zorg', 'Congres Leidinggeven aan verandering in onzekere tijden', 'Woerden, Van der Valk', 'Congres van Skipr over koers houden, moeilijke keuzes maken en vertrouwen behouden als leider wanneer zekerheden wegvallen.', 'Bestuurders, directeuren en managers in de zorg', 'https://events.skipr.nl/event/congres-leidinggeven-aan-verandering-in-onzekere-tijden/'),
  ('2027-05-18', '2027-05-18', 'werk', 'Nationale Conferentie Vitaliteit 2027', 'Hilversum, NEV Campus', 'Kennisconferentie van het Nederlands Expertisecentrum Vitaliteit over preventie die werkt en het meten en borgen van vitaliteitsbeleid.', 'HR, directeuren, arboprofessionals en OR', 'https://conferentievitaliteit.nl/'),
@@ -74,6 +76,7 @@ EVENTS = [
  ('2027-09-28', '2027-09-28', 'werk', 'Jaarcongres HRM in de Zorg', "'s-Hertogenbosch, Congrescentrum 1931", 'Jaarcongres over HR in de zorg, met thema\'s als behoud van personeel, werkdruk en duurzame inzetbaarheid.', 'HR, bestuurders en managers in de zorg', 'https://www.hrmindezorg.nl/'),
  ('2027-09-30', '2027-09-30', 'leefstijl', 'Lustrumcongres Care For Cure', 'Houten, Van der Valk', 'Congres over leefstijl als onderdeel van behandeling en zorg, met recente inzichten en ervaringen van vernieuwers in de zorg.', 'Zorgprofessionals, vooral in de apotheek', 'https://careforcure.nl/congres-2027/'),
  ('2027-10-14', '2027-10-14', 'werk', 'HR Live 2027', 'Den Haag, Fokker Terminal', 'Groot HR-event van Performa over duurzame inzetbaarheid, wellbeing, talentontwikkeling en de toekomst van werk.', 'HR-professionals en HR-managers', 'https://hrlive.nl/'),
+ ('2027-11-16', '2027-11-16', 'werk', 'Jaarcongres HRM en het Onderwijs', 'Utrecht, Mereveld', 'Jaarcongres over welzijn, energie en betrokkenheid van medewerkers in het onderwijs.', 'HR, bestuurders en schoolleiders in het onderwijs', 'https://www.hrmenhetonderwijs.nl/'),
 ]
 # (naam, wanneer meestal, organisator, link)
 EVENTS_VOLGT = [
@@ -90,6 +93,7 @@ EVENTS_VOLGT = [
  ('Hanze HR Congres in de Zorg', 'juni', 'Hanzehogeschool', 'https://hanzehrcongresindezorg.nl/'),
  ('Congres Oplossingen voor de krappe arbeidsmarkt in de zorg', 'juni', 'Zorgvisie', 'https://congressen.zorgvisie.nl/event/oplossingen-krappe-arbeidsmarkt-zorg/'),
  ('HR Congres Vrouwengezondheid & Leiderschap', 'oktober', 'EnergyPlatform en Coöperatie VGZ', 'https://www.energyplatform.nl/masterclass/hr-congres-vrouwengezondheid-leiderschap'),
+ ('HR Kennisfestival 2027', 'november', 'PW. Academy', 'https://pwacademy.nl/events/hr-kennisfestival'),
 ]
 
 # ---------------------------------------------------------------- 2. Dagen en weken van
